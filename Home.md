@@ -60,8 +60,7 @@ curl https://raw.githubusercontent.com/zxc-rv/XKeen-UI/main/setup.sh | sh -s -- 
 |---|---|---|
 | `xkeen-ui-arm64-v8a` | `aarch64-unknown-linux-musl` | Keenetic ARM64 |
 | `xkeen-ui-mips32` | `mips-unknown-linux-musl` | MIPS BE |
-| `xkeen-ui-mips32le` | `mipsel-unknown-linux-musl` | MIPS LE (musl) |
-| `xkeen-ui-mips32le-gnu` | `mipsel-unknown-linux-gnu` | MIPS LE (glibc) |
+| `xkeen-ui-mips32le` | `mipsel-unknown-linux-musl` | MIPS LE |
 
 ## CLI
 
