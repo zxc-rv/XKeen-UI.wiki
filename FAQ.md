@@ -1,28 +1,51 @@
 # FAQ
 
-## 1. Не удалось запустить XKeen UI"
+#### **Q1**: Curl висит на загрузке уже N времени:
 
-**Q**: Панель не запускается на mipsel и появляется следующая ошибка:
-
-```bash
-xkeen-ui -v
-Error relocating /opt/sbin/xkeen-ui: stat: symbol not found
-Error relocating /opt/sbin/xkeen-ui: pthread_setname_np: symbol not found
-Error relocating /opt/sbin/xkeen-ui: posix_spawnattr_setpgroup: symbol not found
-Error relocating /opt/sbin/xkeen-ui: pthread_getattr_np: symbol not found
-Error relocating /opt/sbin/xkeen-ui: posix_spawnp: symbol not found
-Error relocating /opt/sbin/xkeen-ui: bcmp: symbol not found
-Error relocating /opt/sbin/xkeen-ui: lstat: symbol not found
-Error relocating /opt/sbin/xkeen-ui: clock_gettime: symbol not found
-Error relocating /opt/sbin/xkeen-ui: fstat: symbol not found
-Error relocating /opt/sbin/xkeen-ui: posix_spawn_file_actions_addchdir_np: symbol not found
-Error relocating /opt/sbin/xkeen-ui: waitid: symbol not found
-```
-
-**A**: Поставьте gnu версию исполяемого файла:
-
+<img width="878" height="232" alt="image" src="https://github.com/user-attachments/assets/e5a937a3-ff44-429c-acce-3e981b7873b1" />
+  
+#### **A1**: Воспользуйтесь установкой вручную:
+1. Выполните данную команду чтобы узнать архитектуру процессора:
 ```SH
-killall -9 xkeen-ui
-curl -Lo /opt/sbin/xkeen-ui https://github.com/zxc-rv/XKeen-UI/releases/latest/download/xkeen-ui-mips32le-gnu
-chmod +x /opt/sbin/xkeen-ui && xkeen-ui --start
+lscpu || { opkg update && opkg install lscpu && lscpu; }
 ```
+
+Architecture: aarch64:  
+**xkeen-ui-arm64-v8a**  
+   
+Architecture: mips + Byte Order: Big Endian:  
+**xkeen-ui-mips32**  
+  
+Architecture: mips + Byte Order: Little Endian:  
+**xkeen-ui-mips32le** 
+
+2. Исходя из информации, полученной от `lscpu` в п.1, скачайте нужный файл из релиза и поместите в директорию `/opt/sbin` под названием `xkeen-ui`, итого должно получиться `/opt/sbin/xkeen-ui`
+
+3. Выполните следующую команду, чтобы создать init скрипт и запустить сервис:
+```sh
+chmod +x /opt/sbin/xkeen-ui && xkeen-ui create-init && xkeen-ui start
+```
+4. Если ошибок не возникло, то панель будет доступна по адресу http://IP_Роутера:1000
+
+***
+
+#### **Q2**: Можно ли добавить https подписку и поддерживает ли панель передачу HWID?
+#### **A2**: Можно, при использовании ядра Mihomo.
+Воспользуйтесь меню Утилиты -> Добавить прокси, затем вставьте https ссылку, затем нажмите добавить.
+HWID-хедер сгенерируется автоматически.
+Также можно воспользоваться [веб-генератором.](https://zxc-rv.github.io/XKeen-UI/Outbound_Generator/)
+
+***
+
+#### **Q3**: Можно ли сделать, чтобы при падении прокси-узла осуществлялось автоматическое переключение на другой?
+#### **A3**: Можно! Воспользуйтесь меню `Утилиты` -> `Шаблоны конфигураций` и выберете подходящий. В обоих реализованы селекторы Fastest (автовыбор по пингу) и Fallback (автопереключение при таймауте пинга). После импорта шаблона добавьте свою подписку/подключение.
+
+***
+
+#### **Q4**: Установил панель, но почему-то не вижу вкладок Селекторы и Соединения.
+#### **A4**: Данный функционал завязан на взаимодействии с Clash API, поэтому доступен только при использовании ядра Mihomo. Если же вы уже используете ядро Mihomo, но вкладок все равно нет - убедитесь, что в конфигурационном файле Mihomo есть строка `external-controller: 0.0.0.0:9090` или `external-controller-unix: mihomo.sock`
+
+***
+
+#### **Q5**: Не могу вспомнить пароль для авторизации в панель, что делать?
+#### **A5**: Выполните команду `xkeen-ui reset-password`. Пароль сбросится и панель перезапустится, а новый пароль можно будет задать при следующем открытии панели. Учитывайте, что пока вы не выставите новый пароль - панель будет уязвима.
