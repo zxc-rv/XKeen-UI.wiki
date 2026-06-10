@@ -54,7 +54,8 @@ curl https://raw.githubusercontent.com/zxc-rv/XKeen-UI/main/setup.sh | sh -s -- 
 |---|---|---|
 | `xkeen-ui-arm64-v8a` | `aarch64-unknown-linux-musl` | Keenetic ARM64 |
 | `xkeen-ui-mips32` | `mips-unknown-linux-musl` | MIPS BE |
-| `xkeen-ui-mips32le` | `mipsel-unknown-linux-musl` | MIPS LE |
+| `xkeen-ui-mips32le` | `mipsel-unknown-linux-musl` | MIPS LE (musl) |
+| `xkeen-ui-mips32le-gnu` | `mipsel-unknown-linux-gnu` | MIPS LE (glibc) |
 
 | Команда | Описание |
 |----------|----------|
@@ -83,7 +84,7 @@ curl https://raw.githubusercontent.com/zxc-rv/XKeen-UI/main/setup.sh | sh -s -- 
 ## Ссылки
 
 - [Руководство](Guide) — пошаговая настройка _(в разработке)_
-- [FAQ](FAQ) — Частые задаваемые вопросы
+- [FAQ](FAQ) — частые вопросы _(в разработке)_
 - [Outbound Generator (web)](https://zxc-rv.github.io/XKeen-UI/Outbound_Generator/)
 - [Релизы](https://github.com/zxc-rv/XKeen-UI/releases)
 - [Issues](https://github.com/zxc-rv/XKeen-UI/issues)
