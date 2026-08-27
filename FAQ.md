@@ -73,7 +73,7 @@ chmod +x /opt/sbin/xkeen-ui && xkeen-ui create-init && xkeen-ui start
 Если ядро Mihomo уже используется, но вкладки всё равно не отображаются — убедитесь, что в конфигурационном файле Mihomo присутствует одна из строк:
 
 ```yaml
-external-controller: 0.0.0.0:9090
+external-controller: 0.0.0.0:9090 # или 127.0.0.1:9090
 ```
 
 или
@@ -81,6 +81,8 @@ external-controller: 0.0.0.0:9090
 ```yaml
 external-controller-unix: mihomo.sock
 ```
+
+Порт/название сокета - произвольные.
 
 </details>
 
