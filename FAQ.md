@@ -16,8 +16,8 @@ opkg print-architecture
 | Архитектура | Бинарник |
 |---|---|
 | `aarch64-3.10` | `xkeen-ui-arm64-v8a` |
-| `mipsel-3.4` | `xkeen-ui-mips32le` |
-| `mips-3.4` | `xkeen-ui-mips32` |
+| `mipsel-3.4` | `xkeen-ui-mips32` |
+| `mips-3.4` | `xkeen-ui-mips32le` |
 
 **2. Скачайте нужный файл из релиза, переименуйте и поместите его по пути `/opt/sbin/xkeen-ui`**
 
@@ -37,9 +37,10 @@ chmod +x /opt/sbin/xkeen-ui && xkeen-ui create-init && xkeen-ui start
 <summary><b>Q2: Можно ли добавить HTTPS-подписку? Поддерживается ли передача HWID?</b></summary>
 <br>
 
-Да, при использовании ядра **Mihomo**.
+Да.
 
-Перейдите в **Утилиты → Добавить прокси**, вставьте HTTPS-ссылку и нажмите «Добавить». HWID-хедер сгенерируется автоматически.
+- На ядре **Xray** используйте **Конфигурация → Утилиты → Подписки Xray** — см. [Подписки Xray](Xray-подписки).
+- На ядре **Mihomo** перейдите в **Конфигурация → Утилиты → Добавить прокси**, вставьте HTTPS-ссылку и нажмите «Добавить». HWID-хедер сгенерируется автоматически.
 
 Также можно воспользоваться [веб-генератором](https://zxc-rv.github.io/XKeen-UI/Outbound_Generator/).
 
@@ -73,7 +74,7 @@ chmod +x /opt/sbin/xkeen-ui && xkeen-ui create-init && xkeen-ui start
 Если ядро Mihomo уже используется, но вкладки всё равно не отображаются — убедитесь, что в конфигурационном файле Mihomo присутствует одна из строк:
 
 ```yaml
-external-controller: 0.0.0.0:9090 # или 127.0.0.1:9090
+external-controller: 0.0.0.0:9090
 ```
 
 или
@@ -81,8 +82,6 @@ external-controller: 0.0.0.0:9090 # или 127.0.0.1:9090
 ```yaml
 external-controller-unix: mihomo.sock
 ```
-
-Порт/название сокета - произвольные.
 
 </details>
 
